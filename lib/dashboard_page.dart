@@ -23,7 +23,7 @@ class _DashboardPageState extends State<DashboardPage> {
   bool gameOver = false;
 
   @override
-  void initState(){
+  void initState() {
     super.initState();
     generateNumber();
   }
@@ -52,6 +52,16 @@ class _DashboardPageState extends State<DashboardPage> {
     });
   }
 
+  void resetGame() {
+    setState(() {
+      correct = 0;
+      incorrect = 0;
+      chances = 0;
+      gameOver = false;
+      generateNumber();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -75,6 +85,14 @@ class _DashboardPageState extends State<DashboardPage> {
               ),
             ],
           ),
+
+          Text("Correct: $correct"),
+          Text("Incorrect: $incorrect"),
+          Text("Chances: $chances"),
+
+          if (gameOver) Text(correct > incorrect ? "YOU WIN!" : "YOU LOSE"),
+
+          MyButtonWidget(text: "Reset", onPressed: resetGame),
         ],
       ),
     );
