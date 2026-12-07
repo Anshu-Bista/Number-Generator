@@ -68,13 +68,18 @@ class _DashboardPageState extends State<DashboardPage> {
       appBar: AppBar(title: Text("Click the greater number to win.")),
       body: Column(
         children: [
+          SizedBox(height: 50),
           Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               MyButtonWidget(
                 text: "$number1",
                 onPressed: () {
                   checkAnswer(number1);
                 },
+                fontSize: 30,
+                width: 130,
+                height: 50,
               ),
               SizedBox(width: 20),
               MyButtonWidget(
@@ -82,15 +87,40 @@ class _DashboardPageState extends State<DashboardPage> {
                 onPressed: () {
                   checkAnswer(number2);
                 },
+                fontSize: 30,
+                width: 130,
+                height: 50,
               ),
             ],
           ),
+          SizedBox(height: 50),
 
-          Text("Correct: $correct"),
-          Text("Incorrect: $incorrect"),
-          Text("Chances: $chances"),
+          Text(
+            "Correct: $correct",
+            style: TextStyle(fontSize: 18, color: Colors.green),
+          ),
+          Text(
+            "Incorrect: $incorrect",
+            style: TextStyle(fontSize: 18, color: Colors.red),
+          ),
+          Text(
+            "Chances: $chances",
+            style: TextStyle(fontSize: 18, color: Colors.blue),
+          ),
 
-          if (gameOver) Text(correct > incorrect ? "YOU WIN!" : "YOU LOSE"),
+          SizedBox(height: 50),
+
+          if (gameOver)
+            Text(
+              correct > incorrect ? "YOU WIN!" : "YOU LOSE!",
+              style: TextStyle(
+                fontSize: 25,
+                fontWeight: .bold,
+                color: correct > incorrect ? Colors.green : Colors.red,
+              ),
+            ),
+
+          SizedBox(height: 50),
 
           MyButtonWidget(text: "Reset", onPressed: resetGame),
         ],
