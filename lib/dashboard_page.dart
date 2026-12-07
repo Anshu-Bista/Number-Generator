@@ -22,6 +22,12 @@ class _DashboardPageState extends State<DashboardPage> {
 
   bool gameOver = false;
 
+  @override
+  void initState(){
+    super.initState();
+    generateNumber();
+  }
+
   void generateNumber() {
     number1 = random.nextInt(100) + 1;
     number2 = random.nextInt(100) + 1;
